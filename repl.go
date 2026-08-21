@@ -1,0 +1,74 @@
+package main
+
+import (
+	"bufio"
+	"fmt"
+	"os"
+	"strings"
+)
+
+func startRepl(c *config) {
+	scanner := bufio.NewScanner(os.Stdin)
+
+	for {
+		fmt.Print("Pokedex > ")
+		if scanner.Scan() {
+			text := scanner.Text()
+			cleaned := cleanInput(text)
+
+			command, ok := c.commands[cleaned[0]]
+			if ok {
+				command.callback(c)
+			} else {
+				fmt.Println("Unknown command")
+				continue
+			}
+
+		}
+	}
+
+}
+
+func cleanInput(text string) []string {
+	// fmt.Printf("\n\nStarting Input: %s\n", text)
+	trimmed := strings.TrimSpace(text)
+
+	sections := make([]string, 0)
+	wordStart := 0
+	for i, rn := range trimmed {
+		if rn != ' ' && rn != '\t' && rn != '\n' {
+			continue
+		}
+		sections = append(sections, trimmed[wordStart:i])
+		wordStart = i + 1
+	}
+	sections = append(sections, trimmed[wordStart:])
+
+	words := make([]string, 0)
+	for _, s := range sections {
+		// fmt.Printf("Section: %s\n", s)
+
+		if s == "" {
+			continue
+		}
+		lowered := strings.ToLower(s)
+		trimmed := strings.ToLower(lowered)
+		if strings.ContainsAny(trimmed, " \t\n") {
+			// fmt.Printf("%s contains whitespace, skipping\n", trimmed)
+			continue
+		}
+
+		words = append(words, lowered)
+	}
+	return words
+}
+
+type cliCommand struct {
+	name        string
+	description string
+	callback    func(*config) error
+}
+
+type config struct {
+	commands map[string]cliCommand
+}

@@ -1,0 +1,21 @@
+package main
+
+import (
+	"fmt"
+	"os"
+)
+
+func commandExit(c *config) error {
+	fmt.Println("Closing the Pokedex... Goodbye!")
+	os.Exit(0)
+	return nil
+}
+
+func commandHelp(c *config) error {
+	fmt.Println("Welcome to the Pokedex!\nUsage:\n")
+	for k, v := range c.commands {
+		fmt.Printf("%s: %s\n", k, v.description)
+	}
+	return nil
+}
+
