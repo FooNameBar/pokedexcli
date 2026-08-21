@@ -16,9 +16,13 @@ func startRepl(c *config) {
 			text := scanner.Text()
 			cleaned := cleanInput(text)
 
-			command, ok := c.commands[cleaned[0]]
+			command, ok := c.Commands[cleaned[0]]
 			if ok {
-				command.callback(c)
+				err := command.callback(c)
+				if err != nil {
+					fmt.Printf("%v", err)
+					continue
+				}
 			} else {
 				fmt.Println("Unknown command")
 				continue
@@ -70,5 +74,7 @@ type cliCommand struct {
 }
 
 type config struct {
-	commands map[string]cliCommand
+	Commands map[string]cliCommand
+	Next     *string
+	Previous *string
 }
