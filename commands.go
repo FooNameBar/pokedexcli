@@ -12,7 +12,8 @@ func commandExit(c *config) error {
 }
 
 func commandHelp(c *config) error {
-	fmt.Println("Welcome to the Pokedex!\nUsage:\n")
+	fmt.Println("Welcome to the Pokedex!\nUsage: ")
+	fmt.Println()
 	for k, v := range c.Commands {
 		fmt.Printf("%s: %s\n", k, v.description)
 	}

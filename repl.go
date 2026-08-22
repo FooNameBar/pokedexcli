@@ -5,6 +5,8 @@ import (
 	"fmt"
 	"os"
 	"strings"
+
+	pc "github.com/FooNameBar/pokedexcli/internal/pokecache"
 )
 
 func startRepl(c *config) {
@@ -77,4 +79,5 @@ type config struct {
 	Commands map[string]cliCommand
 	Next     *string
 	Previous *string
+	Cache    *pc.Cache
 }

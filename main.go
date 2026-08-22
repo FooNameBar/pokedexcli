@@ -1,5 +1,11 @@
 package main
 
+import (
+	"time"
+
+	pc "github.com/FooNameBar/pokedexcli/internal/pokecache"
+)
+
 func main() {
 	start := "https://pokeapi.co/api/v2/location-area?limit=20&offset=0"
 	c := config{
@@ -27,6 +33,7 @@ func main() {
 		},
 		Next:     &start,
 		Previous: nil,
+		Cache: pc.NewCache(time.Minute * 5),
 	}
 	startRepl(&c)
 }

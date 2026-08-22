@@ -1,0 +1,14 @@
+package pokeapi
+
+type LocationAreas struct {
+	Count    int      `json:"count"`
+	Next     *string  `json:"next"`
+	Previous *string  `json:"previous"`
+	Results  []LAResult `json:"results"`
+}
+
+type LAResult struct {
+	Name string `json:"name"`
+	Url  string `json:"url"`
+}
+
