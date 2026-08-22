@@ -30,6 +30,16 @@ func main() {
 				description: "Displays the names of the previous 20 location areas",
 				callback:    commandMapb,
 			},
+			"explore": {
+				name:        "explore",
+				description: "Displays the names of the pokemon in the given area",
+				callback:    commandExplore,
+			},
+			"catch": {
+				name:        "catch",
+				description: "Attempts to catch the given pokemon and add it the pokedex",
+				callback:    commandCatch,
+			},
 		},
 		Next:     &start,
 		Previous: nil,

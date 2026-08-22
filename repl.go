@@ -20,7 +20,16 @@ func startRepl(c *config) {
 
 			command, ok := c.Commands[cleaned[0]]
 			if ok {
-				err := command.callback(c)
+				arg := ""
+				if command.name == "explore" || command.name == "catch" {
+					if len(cleaned) == 1 {
+						fmt.Println("Need to specify area with command 'explore'")
+						continue
+					}
+					arg = cleaned[1]
+				}
+
+				err := command.callback(c, arg)
 				if err != nil {
 					fmt.Printf("%v", err)
 					continue
@@ -72,7 +81,7 @@ func cleanInput(text string) []string {
 type cliCommand struct {
 	name        string
 	description string
-	callback    func(*config) error
+	callback    func(*config, string) error
 }
 
 type config struct {
@@ -80,4 +89,5 @@ type config struct {
 	Next     *string
 	Previous *string
 	Cache    *pc.Cache
+	Args     []string
 }

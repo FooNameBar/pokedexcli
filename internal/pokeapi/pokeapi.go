@@ -8,8 +8,9 @@ import (
 	pc "github.com/FooNameBar/pokedexcli/internal/pokecache"
 )
 
+var BASE_API_URL = "https://pokeapi.co/api/v2"
 
-func GetResource[T any](url string, cache *pc.Cache) (resource T, err error) {
+func GetResource[T any](cache *pc.Cache, url string) (resource T, err error) {
 	byteData, exists := cache.Get(url)
 	if !exists {
 		req, err := http.NewRequest("GET", url, nil)

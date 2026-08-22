@@ -5,13 +5,13 @@ import (
 	"os"
 )
 
-func commandExit(c *config) error {
+func commandExit(c *config, arg string) error {
 	fmt.Println("Closing the Pokedex... Goodbye!")
 	os.Exit(0)
 	return nil
 }
 
-func commandHelp(c *config) error {
+func commandHelp(c *config, arg string) error {
 	fmt.Println("Welcome to the Pokedex!\nUsage: ")
 	fmt.Println()
 	for k, v := range c.Commands {

@@ -7,7 +7,7 @@ import (
 	api "github.com/FooNameBar/pokedexcli/internal/pokeapi"
 )
 
-func stringNames(res []api.LAResult) string {
+func stringNames(res []api.Resource) string {
 	var out strings.Builder
 	for _, l := range res {
 		out.WriteString(l.Name)
@@ -16,9 +16,9 @@ func stringNames(res []api.LAResult) string {
 	return out.String()
 }
 
-func commandMap(c *config) error {
+func commandMap(c *config, arg string) error {
 
-	locations, err := api.GetResource[api.LocationAreas](*c.Next, c.Cache)
+	locations, err := api.GetResource[api.LocationAreas](c.Cache, *c.Next)
 	if err != nil {
 		return err
 	}
@@ -31,12 +31,12 @@ func commandMap(c *config) error {
 	return nil
 }
 
-func commandMapb(c *config) error {
+func commandMapb(c *config, arg string) error {
 	if c.Previous == nil {
 		return fmt.Errorf("you're on the first page\n")
 	}
 
-	locations, err := api.GetResource[api.LocationAreas](*c.Previous, c.Cache)
+	locations, err := api.GetResource[api.LocationAreas](c.Cache, *c.Previous)
 	if err != nil {
 		return err
 	}
