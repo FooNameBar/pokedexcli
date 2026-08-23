@@ -3,6 +3,7 @@ package main
 import (
 	"time"
 
+	api "github.com/FooNameBar/pokedexcli/internal/pokeapi"
 	pc "github.com/FooNameBar/pokedexcli/internal/pokecache"
 )
 
@@ -40,10 +41,16 @@ func main() {
 				description: "Attempts to catch the given pokemon and add it the pokedex",
 				callback:    commandCatch,
 			},
+			"inspect": {
+				name:        "inspect",
+				description: "View the stats of a pokemon in the pokedex (must have been caught)",
+				callback:    commandInspect,
+			},
 		},
 		Next:     &start,
 		Previous: nil,
 		Cache: pc.NewCache(time.Minute * 5),
+		Pokedex: make(map[string]api.Pokemon),
 	}
 	startRepl(&c)
 }

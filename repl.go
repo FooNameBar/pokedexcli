@@ -6,6 +6,7 @@ import (
 	"os"
 	"strings"
 
+	api "github.com/FooNameBar/pokedexcli/internal/pokeapi"
 	pc "github.com/FooNameBar/pokedexcli/internal/pokecache"
 )
 
@@ -21,9 +22,9 @@ func startRepl(c *config) {
 			command, ok := c.Commands[cleaned[0]]
 			if ok {
 				arg := ""
-				if command.name == "explore" || command.name == "catch" {
+				if command.name == "explore" || command.name == "catch" || command.name == "inspect" {
 					if len(cleaned) == 1 {
-						fmt.Println("Need to specify area with command 'explore'")
+						fmt.Printf("Need to specify area with command '%s'\n", command.name)
 						continue
 					}
 					arg = cleaned[1]
@@ -90,4 +91,5 @@ type config struct {
 	Previous *string
 	Cache    *pc.Cache
 	Args     []string
+	Pokedex  map[string]api.Pokemon
 }

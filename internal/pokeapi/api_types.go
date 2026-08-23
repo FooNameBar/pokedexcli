@@ -1,5 +1,10 @@
 package pokeapi
 
+import (
+	"fmt"
+	"strings"
+)
+
 type Resource struct {
 	Name string `json:"name"`
 	Url  string `json:"url"`
@@ -42,7 +47,7 @@ type Pokemon struct {
 	Location_area_encounters string           `json:"location_area_encounters"`
 	Moves                    []map[string]any `json:"moves"`
 	Species                  map[string]any   `json:"species"`
-	Sprites                  map[string]any `json:"sprites"`
+	Sprites                  map[string]any   `json:"sprites"`
 	Cries                    map[string]any   `json:"cries"`
 	Stats                    []PokemonStats   `json:"stats"`
 	Types                    []PokemonTypes   `json:"types"`
@@ -50,13 +55,39 @@ type Pokemon struct {
 	Past_abilities           []map[string]any `json:"past_abilities"`
 }
 
-type PokemonTypes struct {
-	Slot int      `json:"slot"`
-	Type Resource `json:"Type"`
+func (p *Pokemon) String() string {
+	final := "Name: %s\nHeight: %d\nWeight: %d\nStats: %sTypes: %s"
+	var stats,types strings.Builder
+	stats.WriteString("\n")
+	for _, s := range p.Stats {
+		stats.WriteString("  - ")
+		stats.WriteString(s.String())
+		stats.WriteString("\n")
+	}
+	types.WriteString("\n")
+	for _, t := range p.Types {
+		types.WriteString("  - ")
+		types.WriteString(t.String())
+		types.WriteString("\n")
+	}
+	return fmt.Sprintf(final, p.Name, p.Height, p.Weight, stats.String(), types.String())
 }
 
 type PokemonStats struct {
 	Base_stat int      `json:"base_stat"`
 	Effort    int      `json:"effort"`
 	Stat      Resource `json:"stat"`
+}
+
+func (ps *PokemonStats) String() string {
+	return fmt.Sprintf("%s: %d", ps.Stat.Name, ps.Base_stat)
+}
+
+type PokemonTypes struct {
+	Slot int      `json:"slot"`
+	Type Resource `json:"Type"`
+}
+
+func (pt *PokemonTypes) String() string {
+	return fmt.Sprintf("%s", pt.Type.Name)
 }
