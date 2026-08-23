@@ -26,7 +26,7 @@ func commandCatch(c *config, arg string) error {
 	caught := attemptCatch(pokemon.Base_experience)
 	dialogue := fmt.Sprintf("You did not catch %s\n", pokemon.Name)
 	if caught {
-		dialogue = fmt.Sprintf("%s was caught!\n", pokemon.Name)
+		dialogue = fmt.Sprintf("%s was caught!\nYou may now inspect it with the inspect command\n", pokemon.Name)
 		c.Pokedex[pokemon.Name] = pokemon
 	}
 	fmt.Print(dialogue)

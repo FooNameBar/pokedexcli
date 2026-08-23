@@ -46,6 +46,11 @@ func main() {
 				description: "View the stats of a pokemon in the pokedex (must have been caught)",
 				callback:    commandInspect,
 			},
+			"pokedex": {
+				name:        "pokedex",
+				description: "View all the pokemon you've caught",
+				callback:    commandPokedex,
+			},
 		},
 		Next:     &start,
 		Previous: nil,
